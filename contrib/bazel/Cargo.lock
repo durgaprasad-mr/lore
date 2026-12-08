@@ -1415,15 +1415,17 @@ dependencies = [
 
 [[package]]
 name = "jsonwebtoken"
-version = "9.3.1"
+version = "10.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a87cc7a48537badeae96744432de36f4be2b4a34a05a5ef32e9dd8a1c169dde"
+checksum = "eba32bfb4ffdeaca3e34431072faf01745c9b26d25504aa7a6cf5684334fc4fc"
 dependencies = [
  "base64 0.22.1",
+ "getrandom 0.2.17",
  "js-sys",
- "ring",
  "serde",
  "serde_json",
+ "signature",
+ "zeroize",
 ]
 
 [[package]]
@@ -1511,7 +1513,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
 name = "lore"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "bitcode",
  "bytes",
@@ -1541,7 +1543,7 @@ dependencies = [
 
 [[package]]
 name = "lore-base"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "backtrace",
  "bitcode",
@@ -1570,7 +1572,7 @@ dependencies = [
 
 [[package]]
 name = "lore-credential"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "apple-native-keyring-store",
  "base64 0.22.1",
@@ -1610,7 +1612,7 @@ dependencies = [
 
 [[package]]
 name = "lore-fuse"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "dashmap",
  "libc",
@@ -1625,7 +1627,7 @@ dependencies = [
 
 [[package]]
 name = "lore-io"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "bytes",
  "io-uring",
@@ -1637,7 +1639,7 @@ dependencies = [
 
 [[package]]
 name = "lore-macro"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1646,7 +1648,7 @@ dependencies = [
 
 [[package]]
 name = "lore-notification"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-trait",
  "lore-base",
@@ -1662,7 +1664,7 @@ dependencies = [
 
 [[package]]
 name = "lore-proto"
-version = "0.1.69"
+version = "0.1.72"
 dependencies = [
  "lore-base",
  "prost",
@@ -1674,7 +1676,7 @@ dependencies = [
 
 [[package]]
 name = "lore-revision"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -1726,7 +1728,7 @@ dependencies = [
 
 [[package]]
 name = "lore-storage"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-trait",
  "bitcode",
@@ -1761,7 +1763,7 @@ dependencies = [
 
 [[package]]
 name = "lore-telemetry"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "axum",
  "http",
@@ -1784,7 +1786,7 @@ dependencies = [
 
 [[package]]
 name = "lore-transport"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -2372,6 +2374,15 @@ dependencies = [
 
 [[package]]
 name = "rand_core"
+version = "0.6.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+dependencies = [
+ "getrandom 0.2.17",
+]
+
+[[package]]
+name = "rand_core"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c"
@@ -2861,6 +2872,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "signature"
+version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
+dependencies = [
+ "rand_core 0.6.4",
+]
+
+[[package]]
 name = "siphasher"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2996,7 +3016,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -3800,6 +3820,20 @@ name = "zeroize"
 version = "1.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+dependencies = [
+ "zeroize_derive",
+]
+
+[[package]]
+name = "zeroize_derive"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "zerotrie"
