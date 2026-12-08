@@ -1511,7 +1511,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
 name = "lore"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "bitcode",
  "bytes",
@@ -1541,7 +1541,7 @@ dependencies = [
 
 [[package]]
 name = "lore-base"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "backtrace",
  "bitcode",
@@ -1570,7 +1570,7 @@ dependencies = [
 
 [[package]]
 name = "lore-credential"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "apple-native-keyring-store",
  "base64 0.22.1",
@@ -1610,7 +1610,7 @@ dependencies = [
 
 [[package]]
 name = "lore-fuse"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "dashmap",
  "libc",
@@ -1625,7 +1625,7 @@ dependencies = [
 
 [[package]]
 name = "lore-io"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "bytes",
  "io-uring",
@@ -1637,7 +1637,7 @@ dependencies = [
 
 [[package]]
 name = "lore-macro"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1646,7 +1646,7 @@ dependencies = [
 
 [[package]]
 name = "lore-notification"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-trait",
  "lore-base",
@@ -1662,7 +1662,7 @@ dependencies = [
 
 [[package]]
 name = "lore-proto"
-version = "0.1.69"
+version = "0.1.72"
 dependencies = [
  "lore-base",
  "prost",
@@ -1674,7 +1674,7 @@ dependencies = [
 
 [[package]]
 name = "lore-revision"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -1705,7 +1705,7 @@ dependencies = [
  "lore-telemetry",
  "lore-transport",
  "open",
- "opentelemetry",
+ "opentelemetry 0.31.0",
  "parking_lot",
  "pin-project",
  "rand 0.9.5",
@@ -1726,7 +1726,7 @@ dependencies = [
 
 [[package]]
 name = "lore-storage"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-trait",
  "bitcode",
@@ -1744,7 +1744,7 @@ dependencies = [
  "lore-telemetry",
  "lore-transport",
  "lz4-sys",
- "opentelemetry",
+ "opentelemetry 0.31.0",
  "parking_lot",
  "pin-project",
  "rand 0.9.5",
@@ -1761,13 +1761,13 @@ dependencies = [
 
 [[package]]
 name = "lore-telemetry"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "axum",
  "http",
  "http-body",
  "lore-error-set",
- "opentelemetry",
+ "opentelemetry 0.31.0",
  "opentelemetry-semantic-conventions",
  "opentelemetry_sdk",
  "pin-project",
@@ -1784,7 +1784,7 @@ dependencies = [
 
 [[package]]
 name = "lore-transport"
-version = "0.14.1-nightly"
+version = "0.15.1-nightly"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -2022,6 +2022,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "opentelemetry"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0142c63252a9e054e68a4c61a5778f7b14f576274d593f8ce883d191a099682"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+ "js-sys",
+ "pin-project-lite",
+ "thiserror",
+ "tracing",
+]
+
+[[package]]
 name = "opentelemetry-semantic-conventions"
 version = "0.31.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2029,15 +2043,16 @@ checksum = "e62e29dfe041afb8ed2a6c9737ab57db4907285d999ef8ad3a59092a36bdc846"
 
 [[package]]
 name = "opentelemetry_sdk"
-version = "0.31.0"
+version = "0.32.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e14ae4f5991976fd48df6d843de219ca6d31b01daaab2dad5af2badeded372bd"
+checksum = "9b59f80e1ac4d5ff7a2db8fb6c80badb7f0f3f858211fba08dd9aaec750894f9"
 dependencies = [
  "futures-channel",
  "futures-executor",
  "futures-util",
- "opentelemetry",
+ "opentelemetry 0.32.0",
  "percent-encoding",
+ "portable-atomic",
  "rand 0.9.5",
  "thiserror",
  "tokio",
@@ -2996,7 +3011,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",

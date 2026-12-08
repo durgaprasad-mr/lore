@@ -180,7 +180,7 @@ opentelemetry-otlp = { version = "0.31.0", default-features = false, features = 
     "logs",
     "internal-logs",
 ] }
-opentelemetry_sdk = { version = "0.31.0", features = ["rt-tokio"] }
+opentelemetry_sdk = { version = "0.32.1", features = ["rt-tokio"] }
 opentelemetry-semantic-conventions = { version = "0.31.0", features = ["semconv_experimental"] }
 parking_lot = { version = "0.12.4", features = ["arc_lock"] }
 percent-encoding = "2.3.2"
